@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Business Model Canvas</title>
+<meta name="description" content="Eine Geschäftsidee auf einer Seite: neun Felder, Haftnotizen, belegt oder Annahme.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c2b96">
+<meta name="apple-mobile-web-app-title" content="Canvas">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2b96'/%3E%3Crect x='11' y='13' width='25' height='25' rx='2' fill='%23ffd84d' transform='rotate(-6 23 25)'/%3E%3Crect x='29' y='27' width='25' height='25' rx='2' fill='%237be0a6' transform='rotate(5 41 39)'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#1c2b96;--deep:#121d6e;--box:#f6f7ff;--ink:#11163a;--mut:#4b5280;--y:#ffd84d;--g:#7be0a6;--r:#ff6b57}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg) radial-gradient(#ffffff17 1.2px,transparent 1.3px) 0 0/22px 22px;color:#fff;font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(14px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1320px;margin:auto}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 18px;display:grid;gap:14px}
+h1{font-size:clamp(34px,7vw,60px);font-weight:900}
+#name{width:100%;max-width:460px;background:#ffffff1f;border:2px solid #ffffff55;border-radius:12px;padding:10px 14px;font-weight:700;color:#fff}#name::placeholder{color:#d5daff;opacity:1;font-weight:500}
+.meter{display:flex;gap:5px;max-width:460px}.meter i{flex:1;height:10px;border-radius:5px;background:#ffffff2e;transition:background .3s}.meter i.on{background:var(--y)}.meter i.ok{background:var(--g)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#e3e7ff}.key b{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;transform:rotate(-6deg)}
+#ban{background:var(--y);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}#ban span{flex:1 1 220px}
+.b{min-height:46px;padding:0 18px;border-radius:12px;font-weight:800;background:var(--ink);color:#fff}.b.w{background:#fff;color:var(--ink)}.b.l{background:none;border:2px solid currentColor;color:inherit}
+#board{display:grid;gap:10px}
+.box{background:var(--box);color:var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.box>button.h{text-align:left;padding:0 48px 0 0;min-height:44px}.box h2{font-size:19px;font-weight:900}.box .h span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.box .h::after{content:"+";position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--bg);color:#fff;font-size:26px;line-height:35px;text-align:center;font-weight:500}
+.view .box .h::after{display:none}
+.notes{display:flex;flex-wrap:wrap;gap:10px;padding-top:2px}
+.note{flex:1 1 130px;max-width:260px;min-height:74px;text-align:left;padding:12px;background:var(--y);color:var(--ink);font-size:15px;line-height:1.3;font-weight:600;border-radius:2px 2px 14px 2px;box-shadow:0 5px 9px -4px #0b124766;transform:rotate(var(--t));overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .15s,background .4s}
+.note.o{background:var(--g)}.note:hover{transform:rotate(0) translateY(-2px)}.note small{font-size:13px;font-weight:500}.note em{font-style:normal;font-weight:800;color:#a01505}
+.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}}
+@media(min-width:860px){#board{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:minmax(210px,auto) minmax(210px,auto) minmax(150px,auto);grid-template-areas:"pa pa ak ak nu nu be be ku ku" "pa pa re re nu nu ka ka ku ku" "ko ko ko ko ko ei ei ei ei ei"}.box{grid-area:var(--a)}.box h2{font-size:17px;hyphens:manual}}
+#todo{margin-top:34px}#todo h2{font-size:30px;font-weight:900}#todo>p{color:#e3e7ff;margin:8px 0 14px;max-width:62ch}
+#todo ul{list-style:none;padding:0;display:grid;gap:8px}#todo li{background:var(--deep);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#todo li div{flex:1 1 200px;overflow-wrap:anywhere;font-weight:700}#todo small{display:block;font-weight:500;color:#cdd4ff;font-size:14px}#todo em{font-style:normal;color:#ffa598}#todo .b{background:var(--g);color:var(--ink)}
+#foot{margin-top:34px;font-size:14px;color:#dbe0ff;max-width:64ch}#foot button{text-decoration:underline;padding:10px 0;min-height:44px;margin-right:18px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--deep);z-index:2}#bar div{max-width:1320px;margin:auto;display:flex;gap:10px}#go{flex:1;background:var(--y);color:var(--ink);min-height:52px}#sh{min-height:52px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#080d38b3}
+dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.in{padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}.top{display:flex;justify-content:space-between;gap:12px;align-items:start}.top h2{font-size:28px;font-weight:900}.x{width:44px;height:44px;border-radius:50%;background:#e8eafb;font-size:22px;flex:none}
+.qs{display:grid;gap:6px;padding:0;list-style:none}.qs li{background:#eceefd;border-radius:10px;padding:10px 12px;font-size:15px}
+.in label{font-weight:800;font-size:15px;display:grid;gap:6px}
+.in textarea,.in input[type=text]{width:100%;font-size:17px;font-weight:500;padding:12px;border:2px solid #8f96c4;border-radius:12px;background:#fff;resize:vertical}
+#nt{background:var(--y);border-color:transparent;min-height:104px;border-radius:2px 2px 20px 2px;transition:background .3s}#nt.o{background:var(--g)}#nt::placeholder{color:#4e4720;opacity:1}#nt.o::placeholder{color:#1b4a30}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{min-height:50px;border:3px solid #cfd3ee;border-radius:12px;font-weight:800}.seg [data-k=g][aria-pressed=true]{background:var(--y);border-color:var(--ink)}.seg [data-k=o][aria-pressed=true]{background:var(--g);border-color:var(--ink)}
+.in .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:24px;height:24px;accent-color:var(--bg);flex:none}
+.act{display:flex;flex-wrap:wrap;gap:10px}.act .b{flex:1 1 auto}.del{color:#a01505;font-weight:700;min-height:44px;text-decoration:underline}
+.opt{text-align:left;background:#eceefd;border-radius:14px;padding:14px 16px;font-weight:800;min-height:64px}.opt span{display:block;font-weight:500;font-size:15px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:800;border-radius:12px;padding:10px 16px;z-index:9;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw}#toast button{color:var(--bg);font-weight:900;min-height:40px;text-decoration:underline}
+.cf{position:fixed;top:-20px;width:12px;height:12px;z-index:8;pointer-events:none;animation:fall var(--d) ease-in forwards}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf{display:none}}
+@media print{@page{size:A4 landscape;margin:9mm}html,body{background:#fff!important;color:#000;padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header{padding:0 0 8px;gap:4px}h1{font-size:22px}#name{color:#000;border:0;padding:0;background:none}#name:placeholder-shown,.meter,#bar,#foot,#toast,#ban,#todo .b,.box .h::after,.box .h span,dialog{display:none!important}.key,#todo>p,#todo small{color:#333}#board{gap:4px;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:auto;grid-template-areas:"pa pa ak ak nu nu be be ku ku" "pa pa re re nu nu ka ka ku ku" "ko ko ko ko ko ei ei ei ei ei"}.box{grid-area:var(--a);min-height:42mm;padding:8px;border:1px solid #99a}.box h2{font-size:12px}.box>button.h{padding:0;min-height:0}.note{font-size:10px;min-height:0;padding:6px;transform:none;box-shadow:none;flex-basis:100%}.note small{font-size:9px}#todo{break-before:page;margin:0}#todo li{background:#eef;break-inside:avoid}#todo em{color:#a01505}}
+</style></head><body>
+<noscript><p style="padding:24px 0;font-size:20px;font-weight:700">Diese Seite braucht JavaScript. Bitte den Link direkt in Safari oder Chrome öffnen.</p></noscript>
+<div class="wrap">
+<header>
+<h1>Business Model Canvas</h1>
+<input id="name" type="text" maxlength="60" placeholder="Name der Idee eintragen" aria-label="Name der Idee" autocomplete="off">
+<div class="meter" id="meter" role="img"></div>
+<div class="key"><span><b style="background:var(--y)"></b>Annahme</span><span><b style="background:var(--g)"></b>belegt</span></div>
+</header>
+<div id="ban" hidden><span id="bt"></span><button class="b" id="take">Übernehmen</button><button class="b l" id="back">Zu meinem Canvas</button></div>
+<main id="board"></main>
+<section id="todo" hidden></section>
+<div id="foot"><button id="ex">Ausgefülltes Beispiel ansehen</button><button id="clr">Alles löschen</button><p>Alles bleibt in diesem Browser. Erst beim Teilen steckt der Inhalt im Link, und wer den Link hat, kann ihn lesen.</p></div>
+</div>
+<nav id="bar"><div><button class="b" id="go"></button><button class="b w" id="sh">Teilen</button></div></nav>
+<dialog id="ed" aria-labelledby="et"><div class="in" id="ei"></div></dialog>
+<dialog id="sd" aria-labelledby="st"><div class="in">
+<div class="top"><h2 id="st">Canvas teilen</h2><button class="x" data-x aria-label="Schließen">×</button></div>
+<button class="opt" id="sl">Link mit Inhalt<span>Zeigt genau diesen Stand, auch am Handy</span></button>
+<button class="opt" id="sc">Als Text kopieren<span>Für Mail oder Notizen</span></button>
+<button class="opt" id="sp">Drucken oder als PDF sichern<span>Canvas auf einer Seite, offene Punkte dahinter</span></button>
+<textarea id="cp" readonly hidden rows="5" aria-label="Zum Kopieren"></textarea>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const F=[
+['ku','Kunden\u00ADsegmente','Für wen ist das Angebot gedacht, und wer bezahlt es?',['Welche Kommunen kommen als Erste infrage? Gern mit Ort und Ansprechpartner.','Wer entscheidet dort, und wer hat das Budget?','Wie lösen die Kommunen das Thema bisher?']],
+['nu','Wert\u00ADangebote','Welches Problem wird gelöst?',['Was kann der Kunde nicht selbst, oder was will er nicht selbst machen?','Woran zeigt sich, dass sich das Angebot gelohnt hat?','Was ist der Vorteil gegenüber dem eigenen Bauamt oder einem Ingenieurbüro?']],
+['ka','Kanäle','Wie erfahren Kunden davon, und wie kommt ein Auftrag zustande?',['Wie kommen die ersten zehn Gespräche zustande?','Wie viele Gespräche braucht es vermutlich für einen Auftrag?','Wie lange dauert es vom ersten Anruf bis zur Unterschrift?']],
+['be','Kunden\u00ADbeziehungen','Was passiert nach dem ersten Auftrag?',['Kommt der Kunde wieder? Wofür und wie oft?','Wie viel Betreuung braucht er dazwischen?']],
+['ei','Einnahme\u00ADquellen','Wofür zahlt der Kunde wie viel?',['Was kostet das Angebot, und welche Rückmeldungen gibt es zum Preis?','Aus welchem Topf kommt das Geld beim Kunden?','Welche Einnahmen gibt es nach dem ersten Auftrag?']],
+['ak','Schlüssel\u00ADaktivitäten','Was ist zu tun, damit es läuft?',['Welche Arbeit fällt je Auftrag an, und wie viele Tage sind das, mit Fahrt und Bericht?','Wie viel Zeit geht in den Vertrieb?']],
+['re','Schlüssel\u00ADressourcen','Was wird gebraucht, und was ist schon da?',['Welches Fachwissen oder welcher Nachweis wird verlangt?','Welche Erfahrungen oder Referenzen helfen dabei?','Wie viel Zeit und Geld braucht der Start?']],
+['pa','Schlüssel\u00ADpartner','Wer könnte mitmachen oder unterstützen?',['Wer kommt wofür infrage, und was ist schon besprochen?','Welche Alternativen gibt es, falls ein Partner nicht kann?']],
+['ko','Kosten\u00ADstruktur','Welche Kosten fallen an?',['Welche Kosten laufen jeden Monat?','Was kostet ein einzelner Auftrag?','Ab wie vielen Aufträgen im Monat trägt es sich?']]];
+const EX=['Mobile Fahrradwerkstatt (erfunden)',[[0,'Pendler am Bahnhof Pasing, die ihr Rad täglich brauchen','o','Zwölf Gespräche am Bahnhof',0],[0,'Firmen mit Diensträdern','g','Personalabteilung zweier Firmen',0],[1,'Rad ist abends fertig, ohne Weg zur Werkstatt','o','Wunsch von neun der zwölf Befragten',0],[2,'Aushang am Bahnhof bringt fünf Anfragen pro Woche','g','Zwei Wochen testen',1],[3,'Jahrescheck im Frühjahr mit Erinnerung','g','Die ersten zehn Kunden',0],[4,'59 Euro je Reparatur','o','Fünf bezahlte Aufträge',0],[4,'Pauschale für Firmen','g','Eine Firma mit Diensträdern',0],[5,'Reparieren, Teile bestellen, Termine planen','o','Eigene Zeiterfassung',0],[6,'Werkzeug und Lastenrad sind da','o','Vorhanden',0],[6,'Meisterbrief ist nicht nötig','g','Handwerkskammer',1],[7,'Teilehändler liefert am nächsten Tag','o','Schriftlich vereinbart',0],[8,'180 Euro im Monat für Versicherung und Lager','o','Angebote liegen vor',0]]];
+const $=i=>document.getElementById(i),K='bm-canvas-1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plain=t=>t.replace(/\u00AD/g,'');
+let S={name:'',n:1,done:false,items:[]},V=null,cur=null,fi=0,tt,fresh=0;
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.items))S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const D=()=>V||S,of=i=>D().items.filter(e=>e.f===i);
+const pack=d=>[d.name,d.items.map(e=>[e.f,e.t,e.k,e.w,e.c?1:0])];
+const unpack=a=>{const it=(Array.isArray(a)&&Array.isArray(a[1])?a[1]:[]).filter(e=>Array.isArray(e)&&F[e[0]]&&e[1]).slice(0,200).map((e,i)=>({i:i+1,f:+e[0],t:String(e[1]).slice(0,600),k:e[2]==='o'?'o':'g',w:String(e[3]||'').slice(0,300),c:!!e[4]}));return{name:String(a[0]||'').slice(0,60),n:it.length+1,done:true,items:it}};
+const draw=()=>{
+ const d=D();document.body.classList.toggle('view',!!V);
+ $('name').value=d.name;$('name').readOnly=!!V;
+ $('ban').hidden=!V;$('board').innerHTML=F.map((f,i)=>`<section class="box" style="--a:${f[0]}"><button class="h" data-f="${i}"><h2>${f[1]}</h2><span>${f[2]}</span></button><div class="notes">${of(i).map(e=>`<button class="note ${e.k}${e.i===fresh?' pop':''}" data-n="${e.i}" style="--t:${(e.i*37%5-2)*.6}deg"><span>${esc(e.t)}</span>${e.c&&e.k==='g'||e.w?`<small>${e.c&&e.k==='g'?'<em>Zuerst klären</em>'+(e.w?'<br>':''):''}${e.w?(e.k==='o'?'Quelle: ':'Klären mit: ')+esc(e.w):''}</small>`:''}</button>`).join('')}</div></section>`).join('');
+ fresh=0;
+ const full=F.filter((f,i)=>of(i).length).length;
+ $('meter').innerHTML=F.map((f,i)=>`<i class="${of(i).length?(of(i).every(e=>e.k==='o')?'ok':'on'):''}"></i>`).join('');$('meter').setAttribute('aria-label',full+' von 9 Feldern gefüllt');
+ const g=d.items.filter(e=>e.k==='g').sort((a,b)=>b.c-a.c),T=$('todo');T.hidden=!d.items.length;
+ T.innerHTML=g.length?`<h2>Noch zu klären: ${g.length}</h2><p>Annahmen sind am Anfang ganz normal. Mit jedem Gespräch wird eine Notiz grün.</p><ul>${g.map(e=>`<li><div>${e.c?'<em>Zuerst: </em>':''}${esc(e.t)}<small>${F[e.f][1]}${e.w?' · klären mit: '+esc(e.w):''}</small></div>${V?'':`<button class="b" data-ok="${e.i}">Geklärt</button>`}</li>`).join('')}</ul>`:'<h2>Alles belegt</h2><p>Keine offenen Annahmen mehr auf dem Canvas.</p>';
+ const nx=F.findIndex((f,i)=>!of(i).length);
+ $('go').textContent=V?'Zu meinem Canvas':nx<0?'Noch zu klären ansehen':(nx?'Weiter: ':'Los geht’s: ')+plain(F[nx][1]);$('go').dataset.nx=nx;
+ $('ex').hidden=!!V;$('clr').hidden=!!V||!S.items.length;
+ if(!V&&full===9&&!S.done){S.done=true;save();party();toast('Alle neun Felder gefüllt')}
+};
+const toast=(t,b,fn)=>{const o=$('toast');o.textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{o.hidden=true;fn()};o.append(x)}o.hidden=false;clearTimeout(tt);tt=setTimeout(()=>o.hidden=true,b?7000:2600)};
+const party=()=>{for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${['#ffd84d','#7be0a6','#ff6b57','#fff'][i%4]};--x:${Math.random()*160-80}px;--d:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s`;document.body.append(c);setTimeout(()=>c.remove(),4500)}};
+const edit=(i,id)=>{
+ fi=i;const e=S.items.find(x=>x.i===id);cur=e?{...e}:{i:0,f:i,t:'',k:'g',w:'',c:false};sheet();if(!$('ed').open)$('ed').showModal();$('ed').scrollTop=0;if(matchMedia('(hover:hover)').matches)$('nt').focus();else $('et').focus();
+};
+const sheet=()=>{const f=F[fi],o=cur.k==='o';
+ $('ei').innerHTML=`<div class="top"><div><h2 id="et" tabindex="-1" style="outline:0">${plain(f[1])}</h2><p style="margin-top:4px">${f[2]}</p></div><button class="x" data-x aria-label="Schließen">×</button></div>
+<ul class="qs">${f[3].map(q=>`<li>${q}</li>`).join('')}</ul>
+<label for="nt">Notiz</label><textarea id="nt" class="${cur.k}" maxlength="600" placeholder="Ein Gedanke pro Notiz, Stichworte reichen" style="margin-top:-8px">${esc(cur.t)}</textarea>
+<div class="seg" role="group" aria-label="Annahme oder belegt"><button data-k="g" aria-pressed="${!o}">Annahme</button><button data-k="o" aria-pressed="${o}">Belegt</button></div>
+<label><span id="wl"></span><input type="text" id="nw" maxlength="300" autocomplete="off" value="${esc(cur.w)}"></label>
+<label class="chk" id="cl"><input type="checkbox" id="nc" ${cur.c?'checked':''}>Besonders wichtig, zuerst klären</label>
+<div class="act"><button class="b" id="pin">${cur.i?'Speichern':'Anheften'}</button>${cur.i?'':`<button class="b l" id="nxt">${fi<8?'Weiter: '+plain(F[fi+1][1]):'Fertig'}</button>`}</div>${cur.i?'<button class="del" id="del">Notiz löschen</button>':''}`;kind()};
+const kind=()=>{const o=cur.k==='o';$('nt').className=cur.k;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur.k));$('wl').textContent=o?'Woher stammt das?':'Wer könnte das beantworten?';$('cl').hidden=o};
+const keep=()=>{if(!cur||!$('nt'))return false;cur.t=$('nt').value.trim();cur.w=$('nw').value.trim();cur.c=$('nc').checked;const c=cur;cur=null;if(!c.t)return false;
+ if(c.i){const j=S.items.findIndex(x=>x.i===c.i);if(j>=0)S.items[j]=c}else{c.i=S.n++;S.items.push(c);fresh=c.i}save();return true};
+const show=v=>{V=v;draw();scrollTo(0,0)};
+const own=()=>{if(location.hash)history.replaceState(null,'',location.pathname);show(null)};
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+const link=async()=>{const u=new TextEncoder().encode(JSON.stringify(pack(D())));let h;try{h='z'+b64(await pipe(u,CompressionStream))}catch(e){h='p'+b64(u)}return location.origin+location.pathname+'#c='+h};
+const read=async()=>{const m=location.hash.match(/^#c=([zp])([\w-]+)/);if(!m)return;
+ try{let u=Uint8Array.from(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(m[1]==='z')u=await pipe(u,DecompressionStream);
+  $('bt').textContent='Geteiltes Canvas, nur zum Ansehen';$('take').hidden=false;show(unpack(JSON.parse(new TextDecoder().decode(u))))}catch(e){own();toast('Der Link ist unvollständig')}};
+const text=()=>{const d=D(),L=['Business Model Canvas'+(d.name?': '+d.name:''),''];F.forEach((f,i)=>{L.push(plain(f[1]).toUpperCase());const m=of(i);if(!m.length)L.push('(noch leer)');m.forEach(e=>L.push('* '+e.t+(e.k==='o'?' [belegt'+(e.w?': '+e.w:'')+']':' [Annahme'+(e.c?', zuerst klären':'')+(e.w?', klären mit: '+e.w:'')+']')));L.push('')});return L.join('\n').trim()};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('sd').close();toast(m)}catch(e){const c=$('cp');c.hidden=false;c.value=t;c.focus();c.select()}};
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if('x'in d)b.closest('dialog').close();
+ else if(d.f||d.n){if(V)return toast('Nur zum Ansehen');const e=d.n&&S.items.find(x=>x.i===+d.n);edit(e?e.f:+d.f,e?e.i:0)}
+ else if(d.k){cur.k=d.k;kind()}
+ else if(d.ok){const e=S.items.find(x=>x.i===+d.ok);const old={...e};e.k='o';fresh=e.i;save();draw();toast('Jetzt belegt','Rückgängig',()=>{Object.assign(e,old);save();draw()})}
+ else switch(b.id){
+ case'pin':{const ne=!cur.i,f=fi;if(!$('nt').value.trim()){$('nt').focus();break}keep();draw();if(ne){edit(f,0);toast('Angeheftet')}else $('ed').close();break}
+ case'nxt':{const f=fi;keep();draw();if(f<8)edit(f+1,0);else $('ed').close();break}
+ case'del':{const j=S.items.findIndex(x=>x.i===cur.i),o=S.items.splice(j,1)[0];cur=null;save();draw();$('ed').close();toast('Notiz gelöscht','Zurückholen',()=>{S.items.splice(j,0,o);save();draw()});break}
+ case'go':if(V)own();else if(+d.nx<0)$('todo').scrollIntoView({behavior:'smooth'});else edit(+d.nx,0);break;
+ case'back':own();break;
+ case'take':if(!S.items.length||confirm('Das eigene Canvas in diesem Browser wird dabei ersetzt. Fortfahren?')){S=V;save();own();toast('Übernommen')}break;
+ case'ex':$('bt').textContent='Beispiel, frei erfunden';$('take').hidden=true;show(unpack(EX));break;
+ case'clr':if(confirm('Wirklich alle Notizen löschen?')){const o=S;S={name:'',n:1,done:false,items:[]};save();draw();scrollTo(0,0);toast('Alles gelöscht','Zurückholen',()=>{S=o;save();draw()})}break;
+ case'sh':$('cp').hidden=true;$('sd').showModal();break;
+ case'sl':{const u=await link();if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Business Model Canvas',url:u});$('sd').close();break}catch(e){if(e.name==='AbortError')break}copy(u,'Link kopiert');break}
+ case'sc':copy(text(),'Text kopiert');break;
+ case'sp':$('sd').close();setTimeout(()=>print(),60);break}
+});
+$('ed').addEventListener('close',()=>{if(keep())draw();cur=null});
+document.querySelectorAll('dialog').forEach(g=>g.addEventListener('click',e=>{if(e.target===g)g.close()}));
+$('name').addEventListener('input',()=>{if(!V){S.name=$('name').value;save()}});
+addEventListener('hashchange',read);addEventListener('pagehide',()=>{if(cur&&$('ed').open&&keep())draw()});
+draw();read();
+}
+</script>
+</body></html>
